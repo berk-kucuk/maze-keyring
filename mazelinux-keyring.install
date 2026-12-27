@@ -29,6 +29,8 @@ post_upgrade() {
     _maze_populate
 }
 
-pre_remove() {
-    usr/bin/pacman-key --delete 7C4D515A6B930CB04794CEF6147C8159B3E2EE5F >/dev/null 2>&1 || true
-}
+# No pre_remove, like archlinux-keyring: deleting the key here broke every later
+# `pacman -Sy` while [mazelinux] was still in pacman.conf ("key is unknown"), and
+# this package could then not be installed again either. To stop trusting the key
+# after removing the repository:
+#   sudo pacman-key --delete 7C4D515A6B930CB04794CEF6147C8159B3E2EE5F

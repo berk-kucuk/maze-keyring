@@ -7,7 +7,7 @@ packaged the way `archlinux-keyring` is.
 |---|---|
 | Key | `Berk Kucuk (maze linux key) <berkkucukk@proton.me>` |
 | Fingerprint | `7C4D 515A 6B93 0CB0 4794  CEF6 147C 8159 B3E2 EE5F` |
-| Expires | 2028-07-18 |
+| Expires | never |
 
 On install and upgrade the package runs `pacman-key --populate mazelinux`,
 which imports `/usr/share/pacman/keyrings/mazelinux.gpg` and locally signs
@@ -34,7 +34,7 @@ sudo pacman -S mazelinux-keyring
 1. Import and trust the Maze signing key:
 
    ```bash
-   curl -O https://mazerepo.berkkucukk.com.tr/packages/mazelinux.gpg
+   curl -O https://repo.mazelinux.com.tr/packages/mazelinux.gpg
    gpg --show-keys --with-fingerprint mazelinux.gpg
    sudo pacman-key --add mazelinux.gpg
    sudo pacman-key --lsign-key 7C4D515A6B930CB04794CEF6147C8159B3E2EE5F
@@ -47,7 +47,8 @@ sudo pacman -S mazelinux-keyring
    ```ini
    [mazelinux]
    SigLevel = Required DatabaseOptional
-   Server = https://mazerepo.berkkucukk.com.tr/packages
+   Server = https://repo.mazelinux.com.tr/packages
+   Server = https://repo2.mazelinux.com.tr/packages
    ```
 
 3. Sync and install:
@@ -56,9 +57,10 @@ sudo pacman -S mazelinux-keyring
    sudo pacman -Syu mazelinux-keyring
    ```
 
-Optionally install `mazelinux-keyring` as well; it keeps the signing key up to date through pacman.
-
-Remove with `sudo pacman -Rns mazelinux-keyring`.
+Remove with `sudo pacman -Rns mazelinux-keyring`. The key stays in pacman's
+keyring, so the repository keeps working. If you removed `[mazelinux]` from
+`/etc/pacman.conf` too, delete the key with
+`sudo pacman-key --delete 7C4D515A6B930CB04794CEF6147C8159B3E2EE5F`.
 
 ### Build from source
 
